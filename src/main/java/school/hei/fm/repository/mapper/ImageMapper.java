@@ -9,4 +9,9 @@ public class ImageMapper {
     return new Image(
         entity.getId(), entity.getEmail(), entity.getFilename(), entity.getUploadedAt());
   }
+
+  public school.hei.fm.repository.model.Image toEntity(Image domain) {
+    return new school.hei.fm.repository.model.Image(
+        domain.id(), domain.email(), domain.filename(), domain.uploadedAt());
+  }
 }
