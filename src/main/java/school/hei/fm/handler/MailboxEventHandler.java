@@ -15,7 +15,6 @@ import java.util.Map;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.SpringApplication;
 import org.springframework.context.ConfigurableApplicationContext;
-import school.hei.fm.PojaApplication;
 import school.hei.fm.PojaGenerated;
 import school.hei.fm.endpoint.EndpointConf;
 import school.hei.fm.endpoint.event.EventConf;
@@ -73,7 +72,7 @@ public class MailboxEventHandler implements RequestHandler<SQSEvent, String> {
   }
 
   private ConfigurableApplicationContext applicationContext(String... args) {
-    SpringApplication application = new SpringApplication(PojaApplication.class);
+    SpringApplication application = new SpringApplication(school.hei.fm.PojaApplication.class);
     application.setDefaultProperties(
         Map.of(
             "spring.flyway.enabled", "false", "server.port", SPRING_SERVER_PORT_FOR_RANDOM_VALUE));
