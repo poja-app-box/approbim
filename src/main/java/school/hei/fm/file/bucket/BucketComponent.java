@@ -1,6 +1,7 @@
 package school.hei.fm.file.bucket;
 
 import static java.io.File.createTempFile;
+import static school.hei.fm.file.hash.FileHashAlgorithm.NONE;
 
 import java.io.File;
 import java.net.URL;
@@ -31,6 +32,7 @@ public class BucketComponent {
     return file.isDirectory() ? uploadDirectory(file, bucketKey) : uploadFile(file, bucketKey);
   }
 
+  @SneakyThrows
   private FileHash uploadDirectory(File file, String bucketKey) {
     var request =
         UploadDirectoryRequest.builder()
@@ -43,7 +45,7 @@ public class BucketComponent {
     if (!uploaded.failedTransfers().isEmpty()) {
       throw new RuntimeException("Failed to upload following files: " + uploaded.failedTransfers());
     }
-    return new FileHash(FileHashAlgorithm.NONE, null);
+    return new FileHash(NONE, null);
   }
 
   private FileHash uploadFile(File file, String bucketKey) {
